@@ -2,7 +2,7 @@
 
 **Atlassian Marketplace Forge App (*"Runs on Atlassian"* — Zero Data Egress)** for Jira Cloud: **Business-Hours Time-in-Status SLA Analytics**, **Billable Timesheet Approvals**, and **Formula-Safe Client Billing Exports** — running 100% inside Atlassian's serverless Forge runtime and `@forge/kvs` with zero external servers.
 
-- **Documentation & Trust Portal:** [https://ngrey9.github.io/jira-worklog-pulse/](https://ngrey9.github.io/jira-worklog-pulse/)
+- **Live v1.1.0 Agency Billable Leakage & Retainer Burn Workbench:** [https://ngrey9.github.io/jira-worklog-pulse/](https://ngrey9.github.io/jira-worklog-pulse/) (100% browser-local Strict CSP simulator with 3 presets & XSS-safe `.json`/`.html` audit export)
 - **Source Repository (MIT):** [https://github.com/NGrey9/jira-worklog-pulse](https://github.com/NGrey9/jira-worklog-pulse)
 - **Atlassian Marketplace Legal & Compliance Docs:** [Privacy Policy](https://ngrey9.github.io/jira-worklog-pulse/privacy.html) · [Terms & EULA](https://ngrey9.github.io/jira-worklog-pulse/terms.html) · [Security & Data Residency](https://ngrey9.github.io/jira-worklog-pulse/security.html) · [Support & SLA](https://ngrey9.github.io/jira-worklog-pulse/support.html)
 - **Maintainer:** Nguyen Thanh Nhan (`NGrey9` — [VeriStack Studio](https://ngrey9.github.io/veristack-studio/))

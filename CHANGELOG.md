@@ -5,6 +5,18 @@ All notable changes to **Jira Worklog Pulse** (`Worklog & SLA Pulse`) will be do
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [1.1.0] - 2026-12-26 (Zero-Install Docs Workbench)
+
+### Added
+- **Live Agency Billable Leakage & Retainer Burn Workbench (`docs/` v1.1.0):**
+  - Enforced Strict Content Security Policy (`default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';`) across all 5 Atlassian Marketplace GitHub Pages documents (`index.html`, `privacy.html`, `security.html`, `terms.html`, `support.html`).
+  - Added **3-Preset Agency Billable Leakage & Jira Worklog Audit Simulator** with live JSON worklog editing and exact BigInt integer-cents rating matching `src/core/worklog-engine.ts`:
+    - (a) *Software Agency — 18% Unbilled Scope Creep* (flags non-billable scope creep + retainer cap overruns + monthly/annualized USD leakage),
+    - (b) *Enterprise SLA Retainer — Near-Overrun Alert (94% Burn)* (per-client early warning + true delivery margin after engineer cost),
+    - (c) *High-Margin Audited Sprint (98% Billable Capture, 0 Missing Worklogs)*.
+  - Added **Client Utilization & Retainer Audit Report** downloads (`.json` and XSS-escaped Printable `.html` with `script-src 'none'` CSP) plus Print/PDF rules.
+  - Expanded `tests/verify-repo.test.mjs` with Strict CSP, 3-preset BigInt audit math, malformed JSON resilience, and XSS printable report escaping regression tests.
+
 ## [1.0.0] - 2026-12-26
 
 ### Added

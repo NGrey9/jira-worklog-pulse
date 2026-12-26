@@ -3,8 +3,9 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jira Worklog Pulse — Runs on Atlassian Zero-Egress SLA &amp; Timesheets App</title>
-  <meta name="description" content="Jira Worklog Pulse (Worklog &amp; SLA Pulse) is a 100% Atlassian Forge Runs on Atlassian Zero-Egress app for Business-Hours Time-in-Status SLA tracking, billable timesheet approvals, and formula-safe client billing exports.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';">
+  <title>Jira Worklog Pulse v1.1.0 — Live Agency Billable Leakage &amp; Retainer Burn Workbench</title>
+  <meta name="description" content="Zero-install Agency Billable Leakage &amp; Retainer Burn Workbench (v1.1.0) plus Runs on Atlassian Zero-Egress Forge app for Business-Hours Time-in-Status SLA tracking, billable timesheet approvals, and CWE-1236 formula-safe client billing exports.">
   <link rel="icon" type="image/svg+xml" href="./favicon.svg">
   <link rel="stylesheet" href="./styles.css">
 </head>
@@ -19,7 +20,7 @@
         </span>
         <span class="brand-text">
           <span>Jira Worklog <span class="brand-accent">Pulse</span></span>
-          <span class="brand-sub">Runs on Atlassian · VeriStack Studio</span>
+          <span class="brand-sub">v1.1.0 Workbench · Runs on Atlassian · VeriStack Studio</span>
         </span>
       </a>
 
@@ -29,10 +30,10 @@
 
       <nav aria-label="Primary Navigation">
         <ul class="nav-links" id="primary-nav">
+          <li><a href="#workbench">Leakage Workbench</a></li>
           <li><a href="#capabilities">Capabilities</a></li>
           <li><a href="#zero-egress">Zero-Egress</a></li>
-          <li><a href="#estimator">Estimator</a></li>
-          <li><a href="#quickstart">Quickstart</a></li>
+          <li><a href="#estimator">Seat Estimator</a></li>
           <li><a href="./security.html">Security</a></li>
           <li><a href="./privacy.html">Privacy</a></li>
           <li><a href="./support.html">Support</a></li>
@@ -47,25 +48,26 @@
       <div class="container">
         <span class="eyebrow">
           <span class="status-dot" aria-hidden="true"></span>
-          Atlassian Forge nodejs24.x · Runs on Atlassian Zero-Egress · MIT Open Source
+          v1.1.0 Zero-Install Audit Workbench · Forge nodejs24.x · Runs on Atlassian Zero-Egress
         </span>
-        <h1>Business-Hours SLA Analytics &amp; Billable Timesheets — 100% Inside Jira Cloud</h1>
+        <h1>Catch Unbilled Scope Creep &amp; Retainer Burn Overruns — 100% Inside Jira Cloud</h1>
         <p class="hero-lead">
-          <strong>Jira Worklog Pulse</strong> (<em>Worklog &amp; SLA Pulse</em>) combines IANA business-hours
-          Time-in-Status SLA monitoring, exact integer-cents billable timesheet approvals with SOX anti-self-approval,
-          and OWASP CWE-1236 formula-safe CSV/JSON exports — running exclusively on Atlassian Forge &amp;
-          <code>@forge/kvs</code> with <strong>zero external servers</strong> and <strong>zero data egress</strong>.
+          Audit Jira worklog JSON right inside your browser with the <strong>v1.1.0 Agency Billable Leakage &amp; Retainer
+          Burn Workbench</strong>&mdash;then deploy <strong>Jira Worklog Pulse</strong> (<em>Worklog &amp; SLA Pulse</em>)
+          natively on Atlassian Forge &amp; <code>@forge/kvs</code> with IANA business-hours Time-in-Status SLAs,
+          exact <code>BigInt</code> integer-cents timesheet approvals, SOX anti-self-approval, and
+          <strong>zero external data egress</strong>.
         </p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">Deploy from GitHub (MIT · $0)</a>
-          <a class="btn btn-secondary" href="./security.html">Runs on Atlassian Security Statement</a>
-          <a class="btn btn-secondary" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Enterprise Forge Rollout</a>
+          <a class="btn btn-primary" href="#workbench">Launch Billable Leakage Workbench</a>
+          <a class="btn btn-secondary" href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">Deploy from GitHub (MIT · $0)</a>
+          <a class="btn btn-secondary" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
         </div>
         <div class="trust-row">
           <span>✓ 0 external egress domains</span>
-          <span>✓ Automatic Atlassian Data Residency</span>
+          <span>✓ Strict CSP · 100% browser-local audit</span>
           <span>✓ Exact BigInt integer-cents billing</span>
-          <span>✓ Anti-self-approval &amp; period locking</span>
+          <span>✓ Automatic Atlassian Data Residency</span>
         </div>
       </div>
     </section>
@@ -85,8 +87,187 @@
           <div class="metric-label">Commercial half-up rounding across USD, EUR &amp; GBP with 6-tier rate override precedence</div>
         </div>
         <div class="metric-card">
-          <div class="metric-value tabular">28/28 Unit + Schema</div>
-          <div class="metric-label">Automated Vitest suite plus official Atlassian <code>@forge/manifest</code> schema validation in CI</div>
+          <div class="metric-value tabular">Strict CSP Audit</div>
+          <div class="metric-label">Zero-install JSON worklog leakage simulator &amp; XSS-safe printable Client Utilization reports</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workbench" class="section">
+      <div class="container">
+        <div class="section-header">
+          <span class="badge badge-trust">v1.1.0 Live Agency Billable Leakage &amp; Retainer Burn Workbench</span>
+          <h2>Interactive Jira Worklog Audit, Retainer Burn &amp; True Delivery Margin Simulator</h2>
+          <p>
+            Select one of 3 agency audit presets or paste/edit your own Jira worklog JSON below. Detects non-billable
+            scope creep, retainer cap overruns, near-overrun early alerts, missing worklog issues, and true delivery
+            gross margin after engineer cost&mdash;100% offline in exact <code>BigInt</code> integer cents.
+          </p>
+        </div>
+
+        <div class="wb-shell">
+          <div class="wb-top">
+            <div>
+              <h3 class="wb-title">3-Preset Agency Billable Leakage &amp; Jira Worklog Audit Simulator</h3>
+              <p class="wb-sub">
+                Mirrors <code>src/core/worklog-engine.ts</code> exact BigInt integer-cents rounding. Export a clean
+                <strong>Client Utilization &amp; Retainer Audit Report</strong> (<code>.json</code> or Printable <code>.html</code>).
+              </p>
+            </div>
+            <span class="badge badge-trust">v1.1.0 Offline · Strict CSP · 0 Egress</span>
+          </div>
+
+          <div class="preset-toolbar" role="group" aria-label="Agency worklog audit presets">
+            <button type="button" class="btn btn-primary btn-sm preset-btn is-active" id="btn-preset-scope-creep" data-preset="scope-creep" aria-pressed="true">
+              1. Software Agency — 18% Unbilled Scope Creep
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm preset-btn" id="btn-preset-retainer-burn" data-preset="retainer-burn" aria-pressed="false">
+              2. Enterprise SLA Retainer — Near-Overrun Alert (94% Burn)
+            </button>
+            <button type="button" class="btn btn-secondary btn-sm preset-btn" id="btn-preset-audited-sprint" data-preset="audited-sprint" aria-pressed="false">
+              3. High-Margin Audited Sprint (98% Capture · 0 Missing)
+            </button>
+            <button type="button" class="btn btn-ghost btn-sm" id="btn-reset-workbench">Reset Preset</button>
+          </div>
+
+          <div class="preset-context-bar" id="wb-preset-note" role="status" aria-live="polite">
+            Loaded Preset: Software Agency — 18% Unbilled Scope Creep.
+          </div>
+
+          <form id="workbench-form">
+            <div class="wb-meta-grid">
+              <div class="field">
+                <label for="audit-agency-name">Agency / Practice Name (Audit Report Header)</label>
+                <input id="audit-agency-name" type="text" maxlength="120" value="Northstar Cloud Engineering" autocomplete="off">
+              </div>
+              <div class="field">
+                <label for="audit-currency">Display Currency</label>
+                <select id="audit-currency">
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field wb-editor-field">
+              <label for="audit-json-input">Jira Worklogs &amp; Client Retainers JSON (Paste or Edit Live)</label>
+              <textarea id="audit-json-input" class="wb-textarea" rows="11" spellcheck="false" aria-describedby="audit-json-hint"></textarea>
+              <span class="field-hint" id="audit-json-hint">
+                100% client-side BigInt parser · Zero bytes uploaded · Supports <code>retainers[]</code>, <code>worklogs[]</code>, and <code>missingWorklogIssues[]</code>
+              </span>
+            </div>
+
+            <div class="wb-actions">
+              <div class="wb-actions-left">
+                <button type="submit" class="btn btn-primary btn-sm" id="btn-run-audit">
+                  Run Leakage &amp; Retainer Audit
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-format-json">
+                  Format JSON
+                </button>
+              </div>
+              <div class="export-bar" role="group" aria-label="Export Client Utilization and Retainer Audit Report">
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-export-audit-json">
+                  Export Audit Report (.json)
+                </button>
+                <button type="button" class="btn btn-secondary btn-sm" id="btn-export-audit-html">
+                  Export Printable Report (.html)
+                </button>
+                <button type="button" class="btn btn-ghost btn-sm" id="btn-print-audit">
+                  Print / PDF
+                </button>
+              </div>
+            </div>
+          </form>
+
+          <div class="verdict-banner" id="wb-verdict" role="status" aria-live="polite">
+            <div class="verdict-main">
+              <span class="badge badge-blue">AUDITING</span>
+              <span class="verdict-title">Evaluating Jira worklogs and client retainer burn...</span>
+            </div>
+          </div>
+
+          <div class="wb-kpi-grid" id="wb-summary"></div>
+
+          <div class="wb-subpanel">
+            <div class="wb-subpanel-head">
+              <h4>1. Client Retainer Burn &amp; True Delivery Margin (After Engineer Cost)</h4>
+              <span class="wb-note">Early-warning retainer alerts &ge; 80% AT RISK · &ge; 90% NEAR OVERRUN · &gt; 100% CAP OVERRUN</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Client / Project</th>
+                    <th>Retainer Cap</th>
+                    <th>Billable / Unbilled</th>
+                    <th>Burn %</th>
+                    <th>Alert Status</th>
+                    <th>Invoicable Rev</th>
+                    <th>Engineer Cost</th>
+                    <th>True Net Margin</th>
+                  </tr>
+                </thead>
+                <tbody id="wb-clients-body">
+                  <tr>
+                    <td colspan="8">Select a preset or paste JSON worklogs to compute retainer burn.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="wb-subpanel">
+            <div class="wb-subpanel-head">
+              <h4>2. Jira Worklog Entry &amp; Scope Creep Leakage Audit</h4>
+              <span class="wb-note" id="wb-entries-meta">Exact BigInt integer-cents rating per worklog</span>
+            </div>
+            <div class="table-wrap">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Issue Key</th>
+                    <th>Project</th>
+                    <th>Engineer / Role</th>
+                    <th>Duration</th>
+                    <th>Billable</th>
+                    <th>Rate / Cost</th>
+                    <th>Billed / Leaked</th>
+                    <th>Audit Flag</th>
+                  </tr>
+                </thead>
+                <tbody id="wb-worklogs-body">
+                  <tr>
+                    <td colspan="8">No worklog entries loaded yet.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="wb-subpanel">
+            <div class="wb-subpanel-head">
+              <h4>3. Missing Worklogs &amp; Sprint Capture Hygiene</h4>
+              <span class="wb-note" id="wb-missing-meta">Resolved Jira tickets with 0 logged worklogs</span>
+            </div>
+            <div id="wb-missing-box"></div>
+          </div>
+
+          <div class="workbench-cta-bar">
+            <div>
+              <strong>Stop losing 10&ndash;20% of agency margin to unbilled Jira scope creep.</strong>
+              <span class="workbench-cta-sub">Deploy Jira Worklog Pulse ($0 MIT on Atlassian Forge) or request a custom Zero-Egress agency rollout.</span>
+            </div>
+            <div class="workbench-cta-actions">
+              <a class="btn btn-primary btn-sm" href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">
+                VeriStack Studio Rollouts
+              </a>
+              <a class="btn btn-secondary btn-sm" href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">
+                GitHub MIT Source
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>

@@ -132,15 +132,47 @@ test('Required Atlassian Forge, OpenSSF, CI, scripts & GitHub Pages files exist 
   execFileSync(process.execPath, ['--check', path.join(ROOT, 'scripts/verify-manifest.mjs')], { stdio: 'pipe' });
 });
 
-test('All 5 docs/ HTML pages have balanced tags, zero broken links, and GitHub Pages subpath-safe ./ URLs', () => {
+const STRICT_CSP =
+  "default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'self'; object-src 'none';";
+
+test('All 5 docs/ HTML pages have Strict CSP, balanced tags, zero broken links, and GitHub Pages subpath-safe ./ URLs', () => {
   const parsedByFile = new Map();
 
   for (const file of HTML_FILES) {
     const html = fs.readFileSync(path.join(DOCS_DIR, file), 'utf8');
     const parsed = inspectHtmlDocument(html, `docs/${file}`);
+    assert.ok(
+      html.includes(`http-equiv="Content-Security-Policy" content="${STRICT_CSP}"`),
+      `docs/${file}: missing exact Strict CSP meta tag`
+    );
     assert.ok(parsed.ids.has('nav-toggle'), `docs/${file}: missing #nav-toggle`);
     assert.ok(parsed.ids.has('primary-nav'), `docs/${file}: missing #primary-nav`);
     parsedByFile.set(file, parsed);
+  }
+
+  const indexIds = parsedByFile.get('index.html').ids;
+  for (const hookId of [
+    'workbench',
+    'workbench-form',
+    'btn-preset-scope-creep',
+    'btn-preset-retainer-burn',
+    'btn-preset-audited-sprint',
+    'btn-reset-workbench',
+    'audit-agency-name',
+    'audit-currency',
+    'audit-json-input',
+    'btn-run-audit',
+    'btn-format-json',
+    'btn-export-audit-json',
+    'btn-export-audit-html',
+    'btn-print-audit',
+    'wb-verdict',
+    'wb-summary',
+    'wb-clients-body',
+    'wb-worklogs-body',
+    'wb-missing-box'
+  ]) {
+    assert.ok(indexIds.has(hookId), `docs/index.html: missing v1.1.0 workbench hook #${hookId}`);
   }
 
   const disallowedHosts = new Set([
@@ -320,4 +352,63 @@ test('docs/site.js BigInt integer-cents estimator matches core billing math and 
   const growthTeam = calc.calculatePulseEstimate({ seats: 150, billableMinutesPerSeat: 600, hourlyRateDollars: 110, currency: 'EUR' });
   assert.equal(growthTeam.marketplaceMonthlyCents, 14250);
   assert.equal(growthTeam.totalBillableFormatted, '€165,000.00');
+});
+
+test('docs/site.js v1.1.0 Agency Billable Leakage & Retainer Burn Workbench audits all 3 presets and exports XSS-safe reports', () => {
+  const calc = loadSiteCalc();
+  assert.equal(calc.WORKBENCH_VERSION, '1.1.0');
+
+  // 1. Preset 1: Software Agency — 18% Unbilled Scope Creep
+  const scopeAudit = calc.auditAgencyWorklogs(calc.WORKBENCH_PRESETS['scope-creep'].payload);
+  assert.equal(scopeAudit.ok, true);
+  assert.equal(scopeAudit.summary.totalLoggedMinutes, 12000);
+  assert.equal(scopeAudit.summary.invoicableMinutes, 9840);
+  assert.equal(scopeAudit.summary.unbilledTotalMinutes, 2160);
+  assert.equal(scopeAudit.summary.unbilledLeakageBps, 1800); // exact 18.00%
+  assert.equal(scopeAudit.summary.billableCaptureBps, 8200); // exact 82.00%
+  assert.equal(scopeAudit.summary.totalLoggedLeakageCents, 552000); // $5,520.00 / mo
+  assert.equal(scopeAudit.summary.missingWorklogCount, 2);
+  assert.equal(scopeAudit.verdict.badge, 'CRITICAL LEAKAGE');
+
+  // 2. Preset 2: Enterprise SLA Retainer — Near-Overrun Alert (94% Burn)
+  const burnAudit = calc.auditAgencyWorklogs(calc.WORKBENCH_PRESETS['retainer-burn'].payload);
+  assert.equal(burnAudit.ok, true);
+  assert.equal(burnAudit.summary.peakBurnBps, 9400); // exact 94.00%
+  assert.equal(burnAudit.summary.peakBurnClient.projectKey, 'FINBANK');
+  assert.equal(burnAudit.summary.peakBurnClient.burnStatus, 'NEAR OVERRUN');
+  assert.equal(burnAudit.verdict.badge, 'NEAR-OVERRUN ALERT');
+  assert.ok(burnAudit.summary.trueNetMarginCents > 0);
+
+  // 3. Preset 3: High-Margin Audited Sprint (98% Billable Capture, 0 Missing Worklogs)
+  const sprintAudit = calc.auditAgencyWorklogs(calc.WORKBENCH_PRESETS['audited-sprint'].payload);
+  assert.equal(sprintAudit.ok, true);
+  assert.equal(sprintAudit.summary.billableCaptureBps, 9800); // exact 98.00%
+  assert.equal(sprintAudit.summary.missingWorklogCount, 0);
+  assert.equal(sprintAudit.summary.capOverrunMinutes, 0);
+  assert.equal(sprintAudit.verdict.badge, 'AUDITED & HEALTHY');
+  assert.equal(sprintAudit.summary.trueNetMarginCents, 1391400); // $13,914.00
+
+  // 4. Malformed JSON fails gracefully without throwing
+  const bad = calc.auditAgencyWorklogs('<img src=x onerror=window.__xss=1>');
+  assert.equal(bad.ok, false);
+  assert.match(bad.error, /Invalid JSON/i);
+
+  // 5. XSS payload inside JSON fields is neutralized in Printable HTML report
+  const xssPayload = '<img src=x onerror=window.__xss=1>';
+  const xssInput = structuredClone(calc.WORKBENCH_PRESETS['scope-creep'].payload);
+  xssInput.agencyName = xssPayload;
+  xssInput.worklogs[0].description = xssPayload;
+  const xssAudit = calc.auditAgencyWorklogs(xssInput);
+  assert.equal(xssAudit.ok, true);
+
+  const jsonReport = calc.buildAuditJsonReport(xssAudit, 'XSS Probe');
+  assert.equal(jsonReport.schemaVersion, '1.1.0');
+  assert.equal(jsonReport.zeroDataEgress, true);
+
+  const printableHtml = calc.buildAuditPrintableHtml(xssAudit, 'XSS Probe');
+  assert.ok(printableHtml.includes("script-src 'none'"), 'Printable HTML must enforce script-src none CSP');
+  assert.doesNotMatch(printableHtml, /<script\b/i, 'Printable HTML must have 0 <script> tags');
+  assert.doesNotMatch(printableHtml, /<img\b/i, 'XSS payload must be escaped in Printable HTML');
+  assert.ok(printableHtml.includes('&lt;img src=x onerror=window.__xss=1&gt;'), 'Escaped XSS text expected');
+  assert.doesNotMatch(printableHtml, /\bstyle\s*=/i, 'Printable HTML must have 0 inline style attributes');
 });
