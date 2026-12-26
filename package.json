@@ -1,0 +1,58 @@
+{
+  "name": "jira-worklog-pulse",
+  "version": "1.0.0",
+  "description": "Jira Worklog Pulse (Worklog & SLA Pulse) — Atlassian Marketplace Forge App ('Runs on Atlassian', Zero Data Egress) for Business-Hours Time-in-Status SLA Analytics, Billable Timesheet Approvals & Client Billing Exports",
+  "type": "module",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "homepage": "https://ngrey9.github.io/jira-worklog-pulse/",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/NGrey9/jira-worklog-pulse.git"
+  },
+  "bugs": {
+    "url": "https://github.com/NGrey9/jira-worklog-pulse/issues"
+  },
+  "author": "Nguyen Thanh Nhan <nguyennhanqng123@gmail.com> (https://ngrey9.github.io/veristack-studio/)",
+  "license": "MIT",
+  "keywords": [
+    "atlassian",
+    "forge",
+    "jira-cloud",
+    "runs-on-atlassian",
+    "zero-egress",
+    "worklog",
+    "timesheets",
+    "sla",
+    "time-in-status",
+    "client-billing"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "typecheck": "tsc --noEmit",
+    "test:unit": "vitest run",
+    "test:repo": "node --test tests/verify-repo.test.mjs",
+    "test": "vitest run && node --test tests/verify-repo.test.mjs",
+    "test:watch": "vitest",
+    "verify:manifest": "node scripts/verify-manifest.mjs",
+    "preview": "tsx src/preview-server.ts",
+    "forge:lint": "npx @forge/cli lint",
+    "forge:deploy": "npx @forge/cli deploy"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "dependencies": {
+    "@forge/api": "^8.6.1",
+    "@forge/kvs": "^2.1.5",
+    "@forge/resolver": "^2.0.2"
+  },
+  "devDependencies": {
+    "@forge/manifest": "^13.11.0",
+    "@types/node": "^24.0.0",
+    "tsx": "^4.21.0",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.18",
+    "yaml": "^2.8.0"
+  }
+}

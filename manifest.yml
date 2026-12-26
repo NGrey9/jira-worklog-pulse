@@ -1,0 +1,58 @@
+modules:
+  jira:issuePanel:
+    - key: worklog-sla-pulse-issue-panel
+      resource: pulse-ui
+      resolver:
+        function: pulse-resolver
+      title: Worklog & SLA Pulse
+      icon: resource:pulse-icons;pulse-icon.svg
+
+  jira:projectPage:
+    - key: worklog-sla-pulse-project-page
+      resource: pulse-ui
+      resolver:
+        function: pulse-resolver
+      title: Timesheets & SLA Pulse
+      icon: resource:pulse-icons;pulse-icon.svg
+
+  jira:globalPage:
+    - key: worklog-sla-pulse-global-page
+      resource: pulse-ui
+      resolver:
+        function: pulse-resolver
+      title: Worklog & SLA Pulse
+      icon: resource:pulse-icons;pulse-icon.svg
+
+  trigger:
+    - key: worklog-sla-pulse-issue-trigger
+      function: issue-updated-trigger
+      events:
+        - avi:jira:updated:issue
+        - avi:jira:created:issue
+
+  function:
+    - key: pulse-resolver
+      handler: index.resolverHandler
+    - key: issue-updated-trigger
+      handler: index.issueUpdatedTrigger
+
+resources:
+  - key: pulse-ui
+    path: static/ui
+  - key: pulse-icons
+    path: static/icons
+
+permissions:
+  scopes:
+    - read:jira-work
+    - read:jira-user
+    - storage:app
+
+app:
+  id: ari:cloud:ecosystem::app/00000000-0000-4000-8000-000000000001
+  runtime:
+    name: nodejs24.x
+    architecture: arm64
+    memoryMB: 256
+  licensing:
+    enabled: true

@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jira Worklog Pulse — Runs on Atlassian Zero-Egress SLA &amp; Timesheets App</title>
+  <meta name="description" content="Jira Worklog Pulse (Worklog &amp; SLA Pulse) is a 100% Atlassian Forge Runs on Atlassian Zero-Egress app for Business-Hours Time-in-Status SLA tracking, billable timesheet approvals, and formula-safe client billing exports.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="24" height="24">
+        </span>
+        <span class="brand-text">
+          <span>Jira Worklog <span class="brand-accent">Pulse</span></span>
+          <span class="brand-sub">Runs on Atlassian · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Primary Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="#capabilities">Capabilities</a></li>
+          <li><a href="#zero-egress">Zero-Egress</a></li>
+          <li><a href="#estimator">Estimator</a></li>
+          <li><a href="#quickstart">Quickstart</a></li>
+          <li><a href="./security.html">Security</a></li>
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./support.html">Support</a></li>
+          <li><a class="btn btn-primary btn-sm" href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">GitHub Repo</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">
+          <span class="status-dot" aria-hidden="true"></span>
+          Atlassian Forge nodejs24.x · Runs on Atlassian Zero-Egress · MIT Open Source
+        </span>
+        <h1>Business-Hours SLA Analytics &amp; Billable Timesheets — 100% Inside Jira Cloud</h1>
+        <p class="hero-lead">
+          <strong>Jira Worklog Pulse</strong> (<em>Worklog &amp; SLA Pulse</em>) combines IANA business-hours
+          Time-in-Status SLA monitoring, exact integer-cents billable timesheet approvals with SOX anti-self-approval,
+          and OWASP CWE-1236 formula-safe CSV/JSON exports — running exclusively on Atlassian Forge &amp;
+          <code>@forge/kvs</code> with <strong>zero external servers</strong> and <strong>zero data egress</strong>.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">Deploy from GitHub (MIT · $0)</a>
+          <a class="btn btn-secondary" href="./security.html">Runs on Atlassian Security Statement</a>
+          <a class="btn btn-secondary" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Enterprise Forge Rollout</a>
+        </div>
+        <div class="trust-row">
+          <span>✓ 0 external egress domains</span>
+          <span>✓ Automatic Atlassian Data Residency</span>
+          <span>✓ Exact BigInt integer-cents billing</span>
+          <span>✓ Anti-self-approval &amp; period locking</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="metrics-strip" aria-label="Verified Engineering Specifications">
+      <div class="container metrics-grid">
+        <div class="metric-card">
+          <div class="metric-value tabular">0 External Egress</div>
+          <div class="metric-label">Zero <code>permissions.external</code>, zero <code>remotes</code>, zero external CDNs — verified by <code>@forge/manifest</code></div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value tabular">3 Minimal Scopes</div>
+          <div class="metric-label"><code>read:jira-work</code>, <code>read:jira-user</code>, and <code>storage:app</code> only — zero Jira mutation scopes</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value tabular">BigInt Cents</div>
+          <div class="metric-label">Commercial half-up rounding across USD, EUR &amp; GBP with 6-tier rate override precedence</div>
+        </div>
+        <div class="metric-card">
+          <div class="metric-value tabular">28/28 Unit + Schema</div>
+          <div class="metric-label">Automated Vitest suite plus official Atlassian <code>@forge/manifest</code> schema validation in CI</div>
+        </div>
+      </div>
+    </section>
+
+    <section id="capabilities" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Three Core Workflows in One Native Jira Cloud Forge App</h2>
+          <p>
+            Delivered across three native Jira Custom UI modules (<code>jira:issuePanel</code>,
+            <code>jira:projectPage</code>, and <code>jira:globalPage</code>) backed by an idempotent
+            <code>avi:jira:updated:issue</code> product trigger.
+          </p>
+        </div>
+
+        <div class="grid-3">
+          <article class="card">
+            <span class="badge badge-blue">Module 01 · Issue Panel</span>
+            <h3>Business-Hours Time-in-Status SLA</h3>
+            <p>
+              Calculates minute-accurate elapsed business time across arbitrary IANA timezones with two-pass DST
+              spring-forward and fall-back handling, weekend exclusion, and custom holiday calendars.
+            </p>
+            <ul>
+              <li>Pauses automatically in <em>Waiting for Customer</em> / <em>On Hold</em></li>
+              <li>Freezes in <em>Done</em> / <em>Resolved</em> and resumes cleanly on reopen</li>
+              <li>Flags <code>AT_RISK</code> (&ge; 80%) and <code>BREACHED</code> (&gt; 100%) states</li>
+              <li>Auto-stops running timers when issues enter pause or stop statuses</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-blue">Module 02 · Project Page</span>
+            <h3>Billable Timesheet &amp; Approval Ledger</h3>
+            <p>
+              Combines issue auto-timers and manual worklogs into weekly or monthly approval cycles with strict
+              segregation-of-duties controls designed for delivery teams and agencies.
+            </p>
+            <ul>
+              <li>State machine: <code>DRAFT → SUBMITTED → APPROVED / REJECTED</code></li>
+              <li>Immutably locks submitted and approved periods against edits</li>
+              <li>Blocks self-approval and self-rejection even for managers &amp; admins</li>
+              <li>6-tier rate resolution across project, user, and billing role overrides</li>
+            </ul>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-trust">Module 03 · Global Page</span>
+            <h3>Client-Side Billing &amp; Audit Exports</h3>
+            <p>
+              Generates accounting-ready CSV and tamper-evident JSON packs directly in the authenticated user's browser
+              so billing records never traverse third-party infrastructure.
+            </p>
+            <ul>
+              <li>OWASP CWE-1236 neutralization for <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, <code>\r</code></li>
+              <li>Deterministic SHA-256 integrity seal on JSON billing &amp; SLA audit packs</li>
+              <li>Multi-dimensional rollups by Project, Epic, User, Issue Type &amp; Billable</li>
+              <li>Team-wide SLA breach rate and workflow bottleneck ranking</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="zero-egress" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Built for Atlassian's "Runs on Atlassian" Zero-Egress Standard</h2>
+          <p>
+            Enterprise Jira Cloud administrators can verify every security boundary statically inside
+            <code>manifest.yml</code> and our automated test suite before installing.
+          </p>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Control Area</th>
+                <th>Jira Worklog Pulse Implementation</th>
+                <th>Verification</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><strong>Compute &amp; Runtime</strong></td>
+                <td>Atlassian Forge <code>nodejs24.x</code> (<code>arm64</code>, 256 MB)</td>
+                <td><code>manifest.yml</code> + <code>@forge/manifest</code></td>
+              </tr>
+              <tr>
+                <td><strong>External Egress</strong></td>
+                <td>None — zero <code>permissions.external</code>, zero <code>remotes</code>, zero external URLs in <code>src/</code> or <code>static/</code></td>
+                <td><code>npm run verify:manifest</code></td>
+              </tr>
+              <tr>
+                <td><strong>Data Persistence</strong></td>
+                <td>Tenant-isolated Atlassian <code>@forge/kvs</code> — inherits Jira Cloud Data Residency realm automatically</td>
+                <td><code>src/storage/forge-kvs-store.ts</code></td>
+              </tr>
+              <tr>
+                <td><strong>Identity &amp; RBAC</strong></td>
+                <td>Fail-closed <code>ForgeJiraIdentityProvider</code> using trusted Forge <code>context.accountId</code> and internal Jira permission lookup</td>
+                <td><code>tests/integration-resolvers-triggers.test.ts</code></td>
+              </tr>
+              <tr>
+                <td><strong>Export Security</strong></td>
+                <td>Client-side browser <code>Blob</code> downloads with OWASP CWE-1236 CSV formula sanitization and SHA-256 JSON digest</td>
+                <td><code>tests/exporter.test.ts</code></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section id="estimator" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Interactive Billing &amp; Seat Licensing Estimator</h2>
+          <p>
+            Runs 100% locally in your browser using the exact <code>BigInt</code> integer-cents formula from
+            <code>src/core/worklog-engine.ts</code>. Zero network requests.
+          </p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card">
+            <div class="form-stack">
+              <div class="field">
+                <label for="est-seats">Active Jira Users</label>
+                <input id="est-seats" type="number" min="1" max="5000" value="25">
+              </div>
+              <div class="field">
+                <label for="est-minutes">Billable Minutes Logged / User / Month</label>
+                <input id="est-minutes" type="number" min="1" max="12000" value="4800">
+              </div>
+              <div class="field">
+                <label for="est-rate">Blended Hourly Billing Rate (whole units)</label>
+                <input id="est-rate" type="number" min="10" max="1000" value="125">
+              </div>
+              <div class="field">
+                <label for="est-currency">Billing Currency</label>
+                <select id="est-currency">
+                  <option value="USD">USD ($)</option>
+                  <option value="EUR">EUR (€)</option>
+                  <option value="GBP">GBP (£)</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="output-list">
+              <div class="output-row">
+                <span class="output-label">Total Billable Time</span>
+                <span class="output-value tabular" id="out-hours">2000.00 h</span>
+              </div>
+              <div class="output-row">
+                <span class="output-label">Hourly Rate</span>
+                <span class="output-value tabular" id="out-rate">$125.00 / hr</span>
+              </div>
+              <div class="output-row">
+                <span class="output-label">Exact Integer-Cents Billable Value</span>
+                <span class="output-value accent tabular" id="out-billable">$250,000.00</span>
+              </div>
+              <div class="output-row">
+                <span class="output-label">Target Marketplace Licensing Tier</span>
+                <span class="output-value" id="out-tier">Standard Team ($1.20/user/mo)</span>
+              </div>
+              <div class="output-row">
+                <span class="output-label">Target Paid-via-Atlassian Monthly Cost</span>
+                <span class="output-value tabular" id="out-marketplace">$30.00 / mo</span>
+              </div>
+              <div class="output-row">
+                <span class="output-label">Self-Hosted MIT Deployment</span>
+                <span class="output-value accent tabular" id="out-selfhost">$0.00 / mo (MIT + Atlassian Forge)</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quickstart" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Deploy Directly to Your Jira Cloud Instance</h2>
+          <p>
+            Clone the MIT repository, run the full local verification suite, register an Atlassian Developer Console App
+            ID, and deploy with <code>@forge/cli</code>.
+          </p>
+        </div>
+
+        <div class="grid-2">
+          <article class="card">
+            <span class="badge badge-blue">Step 1 · Verify Locally (Node.js 24+)</span>
+            <h3>Typecheck, Manifest Schema &amp; Tests</h3>
+            <pre><code>git clone https://github.com/NGrey9/jira-worklog-pulse.git
+cd jira-worklog-pulse
+npm ci
+npm run typecheck
+npm run build
+npm run verify:manifest
+npm test</code></pre>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-trust">Step 2 · Deploy on Atlassian Forge</span>
+            <h3>Register, Deploy &amp; Install</h3>
+            <pre><code>npm install -g @forge/cli
+forge login
+forge register "Worklog &amp; SLA Pulse"
+forge lint
+forge deploy -e production
+forge install -e production</code></pre>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="trust-center" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2>Atlassian Marketplace Legal &amp; Trust Center</h2>
+          <p>
+            Mandatory compliance, privacy, data residency, EULA, and support documentation published for Jira Cloud
+            administrators and Atlassian Marketplace reviewers.
+          </p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <span class="badge badge-trust">Zero Egress</span>
+            <h3>Privacy Policy</h3>
+            <p>Full disclosure of minimal scopes, Forge KVS storage, client-side exports, and GDPR/CCPA rights.</p>
+            <p><a href="./privacy.html">Read Privacy Policy &rarr;</a></p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-blue">EULA &amp; MIT</span>
+            <h3>Terms of Service</h3>
+            <p>End-User License Agreement for Jira Cloud installations alongside MIT open-source self-hosting rights.</p>
+            <p><a href="./terms.html">Read Terms &amp; EULA &rarr;</a></p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-trust">Runs on Atlassian</span>
+            <h3>Security &amp; Data Residency</h3>
+            <p>InfoSec architecture dossier covering zero egress, Data Residency inheritance, RBAC, and SOX controls.</p>
+            <p><a href="./security.html">Read Security Statement &rarr;</a></p>
+          </article>
+
+          <article class="card">
+            <span class="badge badge-blue">Direct Maintainer</span>
+            <h3>Support &amp; SLA</h3>
+            <p>Direct email and GitHub issue support channels, business hours, response SLAs, and diagnostic guide.</p>
+            <p><a href="./support.html">View Support &amp; SLA &rarr;</a></p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="cta-panel">
+          <div>
+            <h2>Need a Custom Zero-Egress Atlassian Forge Rollout?</h2>
+            <p>
+              VeriStack Studio builds and configures custom Jira Cloud Forge apps, SLA calendars, and multi-currency
+              client billing pipelines tailored to your organization's compliance rules.
+            </p>
+          </div>
+          <div class="cta-row">
+            <a class="btn btn-primary" href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">Contact VeriStack Studio</a>
+            <a class="btn btn-secondary" href="mailto:nguyennhanqng123@gmail.com?subject=Jira%20Worklog%20Pulse%20Enterprise%20Inquiry">Email Maintainer</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        &copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> ·
+        <a href="https://ngrey9.github.io/veristack-studio/" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>
+        · MIT License
+      </div>
+      <div class="footer-links">
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms &amp; EULA</a>
+        <a href="./security.html">Security</a>
+        <a href="./support.html">Support</a>
+        <a href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Security, Trust &amp; Data Residency — Jira Worklog Pulse (Runs on Atlassian)</title>
+  <meta name="description" content="Runs on Atlassian Security, Trust, and Data Residency Statement for Jira Worklog Pulse (Worklog &amp; SLA Pulse), detailing zero data egress, least-privilege Forge scopes, RBAC, SOX anti-self-approval, and CWE-1236 export defenses.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="24" height="24">
+        </span>
+        <span class="brand-text">
+          <span>Jira Worklog <span class="brand-accent">Pulse</span></span>
+          <span class="brand-sub">Runs on Atlassian · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Trust Center Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html">Terms &amp; EULA</a></li>
+          <li><a href="./security.html" aria-current="page">Security</a></li>
+          <li><a href="./support.html">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Runs on Atlassian · Zero Data Egress Architecture Dossier</span>
+        <h1>Security, Trust &amp; Data Residency Statement</h1>
+        <p class="hero-lead">
+          Technical security posture and Data Residency attestation for <strong>Jira Worklog Pulse</strong>
+          (<em>Worklog &amp; SLA Pulse</em>), designed for Atlassian Marketplace review and enterprise InfoSec audits.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+        <article class="legal-card">
+          <div class="callout">
+            <p>
+              <strong>Runs on Atlassian Eligibility:</strong> Jira Worklog Pulse uses 100% Atlassian-hosted Forge
+              compute (<code>nodejs24.x</code>, <code>arm64</code>) and Atlassian <code>@forge/kvs</code> storage with
+              <strong>0</strong> external egress permissions, <strong>0</strong> remote backends, and <strong>0</strong>
+              external frontend assets.
+            </p>
+          </div>
+
+          <h2>1. Zero Data Egress &amp; Manifest Verification</h2>
+          <p>
+            Every release is verified automatically by both official <code>@forge/manifest</code> schema validation and
+            our static Zero-Egress compliance suite (<code>npm run verify:manifest</code> and
+            <code>tests/manifest-compliance.test.ts</code>):
+          </p>
+          <ul>
+            <li><strong>No External Fetch or Remotes:</strong> <code>manifest.yml</code> omits <code>permissions.external</code>, <code>remotes</code>, <code>providers</code>, and <code>connectModules</code> completely.</li>
+            <li><strong>Zero Outbound HTTP in Backend:</strong> Automated static tests assert that production modules under <code>src/</code> contain zero global <code>fetch()</code> calls, zero HTTP client imports (<code>node:http</code>, <code>node:https</code>, <code>axios</code>, <code>undici</code>, etc.), and zero hardcoded external URLs.</li>
+            <li><strong>Self-Contained Custom UI:</strong> All assets under <code>static/ui/</code> and <code>static/icons/</code> are packaged locally inside the Forge deployment bundle with zero third-party CDNs or web fonts.</li>
+          </ul>
+
+          <h2>2. Data Residency &amp; Tenant Isolation</h2>
+          <p>
+            Because Jira Worklog Pulse persists all timelines, worklogs, timesheets, SLA policies, calendars, and rate
+            cards exclusively inside Atlassian's <code>@forge/kvs</code> storage without moving data to external
+            services:
+          </p>
+          <ul>
+            <li><strong>Automatic Realm Pinning:</strong> All stored app data automatically resides in the same Atlassian Cloud Data Residency realm configured by your organization for Jira Cloud (e.g., EU, US, DE, AU, CA, or other Atlassian-supported realms).</li>
+            <li><strong>Cryptographic &amp; Tenant Isolation:</strong> Encryption in transit, encryption at rest, KMS key lifecycle, and strict per-tenant storage partitioning are enforced natively by Atlassian Forge.</li>
+            <li><strong>No Cross-Tenant Mixing:</strong> Each Jira Cloud installation operates in its own isolated Forge storage namespace; VeriStack Studio has no remote administrative access to tenant data.</li>
+          </ul>
+
+          <h2>3. Least-Privilege Permissions &amp; Fail-Closed RBAC</h2>
+          <p>
+            <code>manifest.yml</code> requests strictly the minimum scopes required:
+            <code>read:jira-work</code>, <code>read:jira-user</code>, and <code>storage:app</code>.
+          </p>
+          <ul>
+            <li><strong>Trusted Forge Caller Identity:</strong> <code>ForgeJiraIdentityProvider</code> derives the caller solely from Forge's platform-authenticated <code>context.accountId</code> — never trusting client-supplied user IDs. Unauthenticated calls throw <code>AuthorizationError</code>.</li>
+            <li><strong>Fail-Closed Role Resolution:</strong> Jira administrator (<code>ADMINISTER</code>) and project administrator (<code>ADMINISTER_PROJECTS</code>) permissions are queried via internal <code>asUser().requestJira(...)</code>. Any lookup error fails closed to the least-privileged <code>member</code> role.</li>
+            <li><strong>Anti-Impersonation:</strong> <code>logWork</code> explicitly rejects any payload specifying a different <code>userAccountId</code> than the authenticated caller. Members can only view their own worklogs, timesheets, and billing reports.</li>
+            <li><strong>Admin-Only Configuration:</strong> Rate card updates (<code>upsertRateCard</code>), SLA policy edits (<code>upsertSlaPolicy</code>), business calendar changes (<code>upsertBusinessCalendar</code>), and role bindings (<code>assignUserRole</code>) require the <code>admin</code> role.</li>
+          </ul>
+
+          <h2>4. SOX Segregation of Duties &amp; Financial Integrity</h2>
+          <ul>
+            <li><strong>Anti-Self-Approval &amp; Anti-Self-Rejection:</strong> <code>approveTimesheet</code> and <code>rejectTimesheet</code> prohibit any user — including <code>manager</code> and <code>admin</code> roles — from reviewing their own timesheet.</li>
+            <li><strong>Immutable Period Locking:</strong> Submitting or approving a timesheet locks the covered period (<code>locked: true</code>), rejecting subsequent manual worklogs, timer stops, or trigger-driven auto-logged entries inside that date range.</li>
+            <li><strong>Exact Integer-Cents Math:</strong> All billing totals use integer minor currency units computed with <code>BigInt</code> commercial half-up rounding, keeping <code>USD</code>, <code>EUR</code>, and <code>GBP</code> strictly separated.</li>
+          </ul>
+
+          <h2>5. Application Security Controls</h2>
+          <ul>
+            <li><strong>OWASP CWE-1236 CSV Formula Neutralization:</strong> Every user-supplied CSV cell beginning with <code>=</code>, <code>+</code>, <code>-</code>, <code>@</code>, <code>\t</code>, <code>\r</code>, or leading whitespace/control characters followed by a formula operator is neutralized with a leading single quote inside RFC 4180 quotes.</li>
+            <li><strong>Tamper-Evident Audit JSON:</strong> Billing and SLA JSON exports include a deterministic <code>integritySha256</code> digest calculated over the canonical serialized payload.</li>
+            <li><strong>XSS-Safe Custom UI:</strong> <code>static/ui/app.js</code> builds all DOM rows exclusively via <code>document.createElement</code> and <code>textContent</code> with zero raw HTML string injection and zero inline event handlers.</li>
+            <li><strong>Hardened Local Preview Server:</strong> <code>resolveSafeStaticPath</code> in <code>src/preview-server.ts</code> blocks sibling-prefix path traversal, parent traversal, directory reads, null-byte injection, and malformed URL encodings.</li>
+          </ul>
+
+          <h2>6. Vulnerability Disclosure &amp; Remediation SLA</h2>
+          <p>
+            Please report suspected security issues privately via
+            <a href="https://github.com/NGrey9/jira-worklog-pulse/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Private Vulnerability Reporting</a>
+            or by emailing <a href="mailto:nguyennhanqng123@gmail.com?subject=%5BJira%20Worklog%20Pulse%20Security%5D">nguyennhanqng123@gmail.com</a>.
+          </p>
+          <ul>
+            <li><strong>Initial Acknowledgement:</strong> Within <strong>48 hours</strong>.</li>
+            <li><strong>Triage &amp; Severity Classification:</strong> Within <strong>5 business days</strong>.</li>
+            <li><strong>Critical Vulnerability Patch Target:</strong> <strong>24–72 hours</strong>.</li>
+            <li><strong>Coordinated Disclosure Window:</strong> 90 calendar days (or earlier by mutual agreement after patch release).</li>
+          </ul>
+
+          <h2>7. Security &amp; Compliance Contact</h2>
+          <p>
+            <strong>Nguyen Thanh Nhan (NGrey9) — VeriStack Studio</strong><br>
+            Security Email: <a href="mailto:nguyennhanqng123@gmail.com?subject=%5BJira%20Worklog%20Pulse%20Security%5D">nguyennhanqng123@gmail.com</a><br>
+            Repository: <a href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/jira-worklog-pulse</a><br>
+            Studio Contact: <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms &amp; EULA</a>
+        <a href="./security.html">Security</a>
+        <a href="./support.html">Support</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js" defer></script>
+</body>
+</html>

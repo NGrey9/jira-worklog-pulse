@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Jira Worklog Pulse (VeriStack Studio)</title>
+  <meta name="description" content="Zero-Egress Privacy Policy for Jira Worklog Pulse (Worklog &amp; SLA Pulse), an Atlassian Marketplace Runs on Atlassian Forge app maintained by Nguyen Thanh Nhan / VeriStack Studio (NGrey9).">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="24" height="24">
+        </span>
+        <span class="brand-text">
+          <span>Jira Worklog <span class="brand-accent">Pulse</span></span>
+          <span class="brand-sub">Runs on Atlassian · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Legal Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./privacy.html" aria-current="page">Privacy</a></li>
+          <li><a href="./terms.html">Terms &amp; EULA</a></li>
+          <li><a href="./security.html">Security</a></li>
+          <li><a href="./support.html">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Effective Date: December 26, 2026 · Runs on Atlassian (Zero Data Egress)</span>
+        <h1>Privacy Policy</h1>
+        <p class="hero-lead">
+          How <strong>Jira Worklog Pulse</strong> (<em>Worklog &amp; SLA Pulse</em>) — maintained by
+          <strong>Nguyen Thanh Nhan (NGrey9 / VeriStack Studio)</strong> — handles Jira Cloud operational data,
+          Atlassian Forge storage, and this static documentation site.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+        <article class="legal-card">
+          <div class="callout">
+            <p>
+              <strong>Zero Data Egress Guarantee:</strong> Jira Worklog Pulse runs 100% on Atlassian's Forge platform
+              (<code>Runs on Atlassian</code>). No Jira issue details, user identities, status histories, worklogs,
+              timesheets, rate cards, or billing exports are ever transmitted to servers operated by VeriStack Studio
+              or any third party.
+            </p>
+          </div>
+
+          <h2>1. Data Architecture &amp; Zero External Transmission</h2>
+          <p>
+            Jira Worklog Pulse declares <strong>zero</strong> <code>permissions.external</code> entries, zero
+            <code>remotes</code>, zero <code>providers</code>, and zero <code>connectModules</code> in
+            <code>manifest.yml</code>. All backend functions execute inside Atlassian's serverless Forge runtime
+            (<code>nodejs24.x</code>), and all application state is persisted solely inside Atlassian's tenant-isolated
+            Forge Key-Value Store (<code>@forge/kvs</code>).
+          </p>
+          <p>
+            We do <strong>not</strong> operate external databases, telemetry collectors, crash reporting beacons,
+            advertising trackers, or AI model training pipelines that ingest your Jira Cloud workspace data.
+          </p>
+
+          <h2>2. Jira Cloud Data Processed Inside Your Atlassian Tenant</h2>
+          <p>
+            To deliver Time-in-Status SLA calculations, billable worklog tracking, and timesheet approvals strictly
+            within your Atlassian Cloud instance, the app accesses and stores the following minimum operational records
+            in your tenant's <code>@forge/kvs</code> storage:
+          </p>
+          <ul>
+            <li><strong>Issue Status Timelines:</strong> Jira issue ID, issue key, project key, issue type, priority, parent/epic key, issue summary, creation timestamp, and status transition changelog timestamps captured via <code>avi:jira:created:issue</code> and <code>avi:jira:updated:issue</code>.</li>
+            <li><strong>User Identity &amp; Role Bindings:</strong> Atlassian <code>accountId</code>, Jira display name (fetched internally via <code>asUser().requestJira('/rest/api/3/myself')</code>), Jira admin/project-admin permission flags, and optional app-level role bindings (<code>member</code>, <code>manager</code>, <code>admin</code>).</li>
+            <li><strong>Worklogs, Active Timers &amp; Timesheets:</strong> Logged durations, billable flags, work descriptions, active timer start timestamps, weekly/monthly timesheet approval statuses, and reviewer audit trails.</li>
+            <li><strong>Configuration Records:</strong> Business-hour calendars (IANA timezone, weekday hours, custom holidays), SLA policies, and hourly billing rate cards.</li>
+          </ul>
+
+          <h2>3. Least-Privilege Forge Permission Scopes</h2>
+          <p>
+            Jira Worklog Pulse requests only three minimal Atlassian Forge scopes:
+          </p>
+          <ul>
+            <li><code>read:jira-work</code> — Read Jira issue metadata and status transition events required for SLA computation.</li>
+            <li><code>read:jira-user</code> — Resolve the authenticated caller's Jira display name and project/site administrator permissions for fail-closed RBAC.</li>
+            <li><code>storage:app</code> — Store timelines, worklogs, timesheets, calendars, policies, and rate cards exclusively inside Atlassian's tenant-isolated Forge storage.</li>
+          </ul>
+
+          <h2>4. Client-Side Billing &amp; SLA Exports</h2>
+          <p>
+            When an authorized user clicks <strong>Export Billing CSV</strong>, <strong>Export Audit JSON</strong>, or
+            <strong>Export SLA CSV</strong>, the export payload is generated inside your Atlassian Forge resolver and
+            downloaded directly in the user's browser via a local <code>Blob</code> object. Exported files never pass
+            through VeriStack Studio servers.
+          </p>
+
+          <h2>5. Data Residency, Retention &amp; Deletion</h2>
+          <ul>
+            <li><strong>Data Residency:</strong> Because all compute and storage stay inside Atlassian Forge with zero egress, your app data automatically inherits the Data Residency realm configured for your Jira Cloud site by Atlassian.</li>
+            <li><strong>Retention:</strong> Records remain in your tenant's <code>@forge/kvs</code> storage only while the app is installed on your Jira Cloud instance.</li>
+            <li><strong>Deletion Upon Uninstall:</strong> Uninstalling Jira Worklog Pulse from Jira Cloud triggers Atlassian Forge's standard app storage lifecycle cleanup for your tenant.</li>
+          </ul>
+
+          <h2>6. Static Documentation Site &amp; Support Correspondence</h2>
+          <ul>
+            <li><strong>Documentation Site:</strong> This static portal (<code>https://ngrey9.github.io/jira-worklog-pulse/</code>) uses zero cookies, zero external CDNs, and zero analytics trackers. The interactive billing/seat estimator executes exclusively inside your local browser.</li>
+            <li><strong>Direct Support Emails:</strong> If you email <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a> or open an issue on GitHub, we process only the information you voluntarily provide to diagnose and respond to your inquiry. Please do not email confidential Jira customer content or Atlassian API tokens.</li>
+          </ul>
+
+          <h2>7. Privacy Rights (GDPR / UK GDPR / CCPA)</h2>
+          <p>
+            Because VeriStack Studio does not receive or store your Jira Cloud operational data, your organization's
+            Jira administrators retain direct control over tenant data inside Atlassian Cloud. For any data subject
+            request concerning direct support emails or commercial correspondence, contact
+            <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>; we respond within five (5)
+            business days.
+          </p>
+
+          <h2>8. Maintainer &amp; Data Privacy Contact</h2>
+          <p>
+            <strong>Nguyen Thanh Nhan (NGrey9) — VeriStack Studio</strong><br>
+            Email: <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a><br>
+            Repository: <a href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/jira-worklog-pulse</a><br>
+            Studio Contact: <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms &amp; EULA</a>
+        <a href="./security.html">Security</a>
+        <a href="./support.html">Support</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js" defer></script>
+</body>
+</html>

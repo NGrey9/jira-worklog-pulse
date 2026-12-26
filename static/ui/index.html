@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Worklog &amp; SLA Pulse — Runs on Atlassian</title>
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">WP</span>
+        <div>
+          <h1>Worklog &amp; SLA Pulse</h1>
+          <p class="subtitle">Time-in-Status Business-Hours SLA · Billable Timesheets · Client Billing</p>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <span class="badge badge-trust" title="Zero external egress. All compute and storage stay inside Atlassian Forge.">
+          Runs on Atlassian · Zero Egress
+        </span>
+        <label class="role-switcher" for="actor-select">
+          <span>Active Caller</span>
+          <select id="actor-select" aria-label="Active Caller">
+            <option value="acct-dev-1">An Nguyen (Member)</option>
+            <option value="acct-mgr-1">Minh Tran (Manager)</option>
+            <option value="acct-admin-1">Linh Pham (Admin)</option>
+          </select>
+        </label>
+      </div>
+    </header>
+
+    <nav class="tabbar" role="tablist" aria-label="Forge Module Views">
+      <button class="tab active" data-view="issue" role="tab" aria-selected="true">
+        Jira Issue Panel
+      </button>
+      <button class="tab" data-view="timesheet" role="tab" aria-selected="false">
+        Timesheet Grid &amp; Approvals
+      </button>
+      <button class="tab" data-view="sla" role="tab" aria-selected="false">
+        Team SLA &amp; Client Billing
+      </button>
+    </nav>
+
+    <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+    <!-- VIEW 1: JIRA ISSUE PANEL -->
+    <main id="view-issue" class="view-panel">
+      <section class="panel-grid">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Issue SLA Monitor</span>
+              <div class="issue-selector-row">
+                <select id="issue-select" aria-label="Select Jira Issue"></select>
+                <span id="issue-sla-badge" class="sla-pill sla-on-track">ON_TRACK</span>
+              </div>
+            </div>
+            <div class="metric-right">
+              <div id="issue-sla-percent" class="big-stat">0%</div>
+              <div class="muted">of SLA budget</div>
+            </div>
+          </div>
+
+          <div class="progress-track" aria-label="SLA Progress">
+            <div id="issue-sla-bar" class="progress-fill"></div>
+          </div>
+
+          <div class="kpi-row-compact">
+            <div>
+              <span class="label">Business Elapsed</span>
+              <strong id="issue-elapsed-min">0m</strong>
+            </div>
+            <div>
+              <span class="label">Target Budget</span>
+              <strong id="issue-target-min">0m</strong>
+            </div>
+            <div>
+              <span class="label">Paused Time</span>
+              <strong id="issue-paused-min">0m</strong>
+            </div>
+            <div>
+              <span class="label">Current Status</span>
+              <strong id="issue-current-status">-</strong>
+            </div>
+          </div>
+
+          <h3 class="section-heading">Time-in-Status Breakdown (Business Hours)</h3>
+          <div id="issue-status-breakdown" class="status-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Auto-Timer &amp; Quick Worklog</span>
+              <h2>Log Billable Time</h2>
+            </div>
+            <button id="btn-toggle-timer" class="btn btn-primary" type="button">
+              Start Timer
+            </button>
+          </div>
+
+          <p id="timer-status-text" class="muted">No active timer on this issue.</p>
+
+          <form id="log-work-form" class="form-grid">
+            <label>
+              <span>Duration (minutes)</span>
+              <input id="wl-minutes" type="number" min="1" max="1440" value="60" required />
+            </label>
+            <label>
+              <span>Billing Category</span>
+              <select id="wl-billable">
+                <option value="true">Billable</option>
+                <option value="false">Non-Billable</option>
+              </select>
+            </label>
+            <label class="full-width">
+              <span>Work Description</span>
+              <input id="wl-description" type="text" placeholder="Implemented Forge SLA engine &amp; unit tests" required />
+            </label>
+            <div class="full-width form-actions">
+              <button class="btn btn-secondary" type="submit">Record Worklog</button>
+            </div>
+          </form>
+
+          <h3 class="section-heading">Visible Issue Worklogs</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Date</th>
+                <th>User</th>
+                <th>Duration</th>
+                <th>Billable</th>
+                <th>Amount</th>
+              </tr>
+            </thead>
+            <tbody id="issue-worklogs-body"></tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+
+    <!-- VIEW 2: TIMESHEET GRID & APPROVALS -->
+    <main id="view-timesheet" class="view-panel hidden">
+      <section class="card">
+        <div class="card-header">
+          <div>
+            <span class="eyebrow">Weekly Approval Ledger</span>
+            <h2>Timesheet Grid &amp; Approval Queue</h2>
+          </div>
+          <div class="action-group">
+            <button id="btn-submit-ts" class="btn btn-primary" type="button">
+              Submit My Timesheet
+            </button>
+            <button id="btn-export-csv-ts" class="btn btn-secondary" type="button">
+              1-Click Export CSV
+            </button>
+          </div>
+        </div>
+
+        <div id="my-timesheet-summary" class="kpi-strip"></div>
+
+        <h3 class="section-heading">My Weekly Worklog Grid</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Date</th>
+              <th>Project</th>
+              <th>Issue</th>
+              <th>Role</th>
+              <th>Billable</th>
+              <th>Hours</th>
+              <th>Rate</th>
+              <th>Amount</th>
+              <th>Description</th>
+            </tr>
+          </thead>
+          <tbody id="timesheet-entries-body"></tbody>
+        </table>
+
+        <h3 class="section-heading">Approval Queue (Manager / Admin — Self-Approval Blocked)</h3>
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Timesheet ID</th>
+              <th>Employee</th>
+              <th>Period</th>
+              <th>Status</th>
+              <th>Billable / Total</th>
+              <th>Total Amount</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="approval-queue-body"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <!-- VIEW 3: TEAM SLA BREACH SUMMARY & CLIENT BILLING -->
+    <main id="view-sla" class="view-panel hidden">
+      <section class="kpi-strip" id="team-kpi-strip"></section>
+
+      <section class="panel-grid">
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">Real-Time SLA Health</span>
+              <h2>Team SLA Breach Summary</h2>
+            </div>
+            <button id="btn-export-sla-csv" class="btn btn-secondary" type="button">
+              Export SLA CSV
+            </button>
+          </div>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Issue</th>
+                <th>Status</th>
+                <th>State</th>
+                <th>Elapsed / Target</th>
+                <th>Consumed</th>
+              </tr>
+            </thead>
+            <tbody id="team-sla-body"></tbody>
+          </table>
+        </article>
+
+        <article class="card">
+          <div class="card-header">
+            <div>
+              <span class="eyebrow">1-Click Accounting Pack</span>
+              <h2>Client Billing Breakdown</h2>
+            </div>
+            <div class="action-group">
+              <button id="btn-export-billing-csv" class="btn btn-primary" type="button">
+                Export Billing CSV
+              </button>
+              <button id="btn-export-billing-json" class="btn btn-secondary" type="button">
+                Export Audit JSON
+              </button>
+            </div>
+          </div>
+
+          <h3 class="section-heading">By Project (Integer-Cents Exact)</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Project</th>
+                <th>Billable Hrs</th>
+                <th>Non-Billable Hrs</th>
+                <th>Currency</th>
+                <th>Total Amount</th>
+              </tr>
+            </thead>
+            <tbody id="billing-project-body"></tbody>
+          </table>
+
+          <h3 class="section-heading">Top Workflow Bottlenecks</h3>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Status</th>
+                <th>Issues</th>
+                <th>Total Business Mins</th>
+                <th>Avg / Issue</th>
+              </tr>
+            </thead>
+            <tbody id="bottlenecks-body"></tbody>
+          </table>
+        </article>
+      </section>
+    </main>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>

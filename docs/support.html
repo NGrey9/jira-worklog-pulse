@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support &amp; SLA — Jira Worklog Pulse (VeriStack Studio)</title>
+  <meta name="description" content="Official support channels, response time SLAs, troubleshooting checklist, and enterprise Forge rollout contact for Jira Worklog Pulse (Worklog &amp; SLA Pulse) by VeriStack Studio.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="24" height="24">
+        </span>
+        <span class="brand-text">
+          <span>Jira Worklog <span class="brand-accent">Pulse</span></span>
+          <span class="brand-sub">Runs on Atlassian · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Support Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html">Terms &amp; EULA</a></li>
+          <li><a href="./security.html">Security</a></li>
+          <li><a href="./support.html" aria-current="page">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Direct Maintainer Support · Mon–Fri 09:00–18:00 ICT (UTC+7)</span>
+        <h1>Support &amp; Service Level Targets</h1>
+        <p class="hero-lead">
+          Official support channels, response time targets, and diagnostic guidance for
+          <strong>Jira Worklog Pulse</strong> (<em>Worklog &amp; SLA Pulse</em>), maintained directly by
+          <strong>Nguyen Thanh Nhan (NGrey9 / VeriStack Studio)</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+        <article class="legal-card">
+          <h2>1. Official Support Channels</h2>
+          <ul>
+            <li><strong>Direct Support Email (Primary):</strong> <a href="mailto:nguyennhanqng123@gmail.com?subject=%5BJira%20Worklog%20Pulse%20Support%5D">nguyennhanqng123@gmail.com</a> (use subject prefix <code>[Jira Worklog Pulse Support]</code>).</li>
+            <li><strong>Public Bug Reports &amp; Feature Requests:</strong> <a href="https://github.com/NGrey9/jira-worklog-pulse/issues" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/jira-worklog-pulse/issues</a></li>
+            <li><strong>Private Security Vulnerability Reports:</strong> <a href="https://github.com/NGrey9/jira-worklog-pulse/security/advisories/new" target="_blank" rel="noopener noreferrer">GitHub Security Advisories</a> or <a href="mailto:nguyennhanqng123@gmail.com?subject=%5BJira%20Worklog%20Pulse%20Security%5D">nguyennhanqng123@gmail.com</a>.</li>
+            <li><strong>Enterprise Custom Rollouts &amp; Consulting:</strong> <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a></li>
+          </ul>
+
+          <h2>2. Support Hours &amp; Response SLA Targets</h2>
+          <p>
+            Standard support hours are <strong>Monday through Friday, 09:00–18:00 ICT (UTC+7)</strong>, excluding
+            national public holidays.
+          </p>
+
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Severity Level</th>
+                  <th>Scope / Examples</th>
+                  <th>Initial Response Target</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td><strong>Severity 1 · Critical / Security</strong></td>
+                  <td>App completely unavailable across Jira Cloud modules or confirmed security vulnerability</td>
+                  <td>Within <strong>24 hours</strong> (security ack &le; 48h; critical patch target 24–72h)</td>
+                </tr>
+                <tr>
+                  <td><strong>Severity 2 · Major Defect</strong></td>
+                  <td>Incorrect SLA calculation, DST edge case, timesheet lock failure, or broken CSV/JSON export</td>
+                  <td>Within <strong>1–2 business days</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Severity 3 · General Support</strong></td>
+                  <td>Configuration help, Forge installation/upgrade guidance, rate card or calendar setup questions</td>
+                  <td>Within <strong>3 business days</strong></td>
+                </tr>
+                <tr>
+                  <td><strong>Severity 4 · Enhancement</strong></td>
+                  <td>Feature requests, new export columns, or workflow suggestions</td>
+                  <td>Triaged on GitHub Issues within <strong>5 business days</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <h2>3. What to Include in a Support Request</h2>
+          <p>
+            To help us reproduce and resolve issues quickly without compromising your Zero-Egress privacy posture:
+          </p>
+          <ol>
+            <li>App version (e.g., <code>1.0.0</code>) and whether you are running a Marketplace installation or a self-hosted Forge deployment.</li>
+            <li>Affected Jira module (<code>jira:issuePanel</code>, <code>jira:projectPage</code>, <code>jira:globalPage</code>, or <code>issueUpdatedTrigger</code>).</li>
+            <li>Sanitized reproduction steps, configured IANA timezone/business calendar settings, and observed vs. expected output.</li>
+            <li>Output of <code>npm run verify:manifest</code> or <code>forge lint</code> if deploying from source.</li>
+          </ol>
+
+          <div class="callout">
+            <p>
+              <strong>Privacy Reminder:</strong> Never attach Atlassian API tokens, OAuth credentials, or confidential
+              customer Jira issue text to support emails or public GitHub issues. Redacted synthetic fixtures are always
+              sufficient.
+            </p>
+          </div>
+
+          <h2>4. Lifecycle, Maintenance &amp; Upgrades</h2>
+          <ul>
+            <li><strong>Forge Runtime Currency:</strong> Jira Worklog Pulse targets Atlassian Forge <code>nodejs24.x</code> (<code>arm64</code>) and tracks official Atlassian runtime deprecation notices proactively.</li>
+            <li><strong>Self-Hosted Upgrades:</strong> When upgrading a self-hosted deployment after pulling a new tag from GitHub, run <code>npm ci &amp;&amp; npm test &amp;&amp; forge deploy -e production</code>. If manifest scopes or modules changed, also run <code>forge install --upgrade -e production</code>.</li>
+            <li><strong>Release Notes:</strong> All releases and security fixes are documented in <code>CHANGELOG.md</code> on GitHub.</li>
+          </ul>
+
+          <h2>5. Operator Contact</h2>
+          <p>
+            <strong>Nguyen Thanh Nhan (NGrey9) — VeriStack Studio</strong><br>
+            Support Email: <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a><br>
+            Studio Contact: <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a><br>
+            GitHub Repository: <a href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/jira-worklog-pulse</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms &amp; EULA</a>
+        <a href="./security.html">Security</a>
+        <a href="./support.html">Support</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js" defer></script>
+</body>
+</html>

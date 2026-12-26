@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Terms of Service &amp; EULA — Jira Worklog Pulse (VeriStack Studio)</title>
+  <meta name="description" content="Terms of Service and End-User License Agreement (EULA) for Jira Worklog Pulse (Worklog &amp; SLA Pulse) on Atlassian Marketplace and MIT open-source self-hosted deployments.">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a class="brand" href="./index.html">
+        <span class="brand-mark" aria-hidden="true">
+          <img src="./favicon.svg" alt="" width="24" height="24">
+        </span>
+        <span class="brand-text">
+          <span>Jira Worklog <span class="brand-accent">Pulse</span></span>
+          <span class="brand-sub">Runs on Atlassian · VeriStack Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" id="nav-toggle" aria-expanded="false" aria-controls="primary-nav">
+        Menu
+      </button>
+
+      <nav aria-label="Legal Navigation">
+        <ul class="nav-links" id="primary-nav">
+          <li><a href="./privacy.html">Privacy</a></li>
+          <li><a href="./terms.html" aria-current="page">Terms &amp; EULA</a></li>
+          <li><a href="./security.html">Security</a></li>
+          <li><a href="./support.html">Support</a></li>
+          <li><a class="btn btn-secondary btn-sm" href="./index.html">Back to Home</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <section class="legal-hero">
+      <div class="container">
+        <span class="eyebrow">Effective Date: December 26, 2026 · EULA &amp; MIT Licensing</span>
+        <h1>Terms of Service &amp; EULA</h1>
+        <p class="hero-lead">
+          End-User License Agreement and service terms governing <strong>Jira Worklog Pulse</strong>
+          (<em>Worklog &amp; SLA Pulse</em>), provided by <strong>Nguyen Thanh Nhan (NGrey9 / VeriStack Studio)</strong>.
+        </p>
+      </div>
+    </section>
+
+    <section class="legal-body">
+      <div class="container">
+        <article class="legal-card">
+          <h2>1. Scope &amp; Dual Licensing Clarity</h2>
+          <p>
+            Jira Worklog Pulse is an Atlassian Forge application for Jira Cloud providing business-hours Time-in-Status
+            SLA analytics, billable worklog and timesheet approval workflows, and client-side CSV/JSON billing exports.
+          </p>
+          <ul>
+            <li><strong>Open-Source Self-Hosted Deployments (MIT License):</strong> The complete source code published at <a href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/jira-worklog-pulse</a> is licensed under the <strong>MIT License</strong>. Nothing in these Terms restricts your rights under the MIT License when deploying your own Forge instance directly.</li>
+            <li><strong>Atlassian Marketplace Cloud Installations:</strong> Where installed as a Marketplace app on Jira Cloud, your subscription, billing, renewal, evaluation period, and refund handling are additionally governed by the Atlassian Marketplace Terms of Use and Paid via Atlassian billing policies.</li>
+          </ul>
+
+          <h2>2. Platform Dependency &amp; Zero-Egress Operation</h2>
+          <p>
+            Jira Worklog Pulse executes strictly within Atlassian's Forge runtime and stores application records inside
+            Atlassian's <code>@forge/kvs</code> service. Availability, infrastructure uptime, encryption at rest, and
+            Data Residency execution are provided by Atlassian Cloud Platform in accordance with your Jira Cloud
+            subscription agreement. See our <a href="./security.html">Security &amp; Data Residency Statement</a> and
+            <a href="./privacy.html">Privacy Policy</a> for architectural details.
+          </p>
+
+          <h2>3. Customer Responsibilities</h2>
+          <ul>
+            <li>Configuring accurate IANA timezones, weekday business hours, holiday schedules, SLA targets, and pause/stop status names matching your Jira workflows.</li>
+            <li>Configuring and auditing billing rate cards, currency selections (<code>USD</code>, <code>EUR</code>, <code>GBP</code>), and Jira administrator / manager role assignments.</li>
+            <li>Reviewing exported billing CSV and JSON packs prior to issuing formal tax invoices, client statements, or payroll calculations.</li>
+            <li>Running <code>forge install --upgrade</code> when deploying new self-hosted releases that adjust Forge manifest modules or scopes.</li>
+          </ul>
+
+          <h2>4. Operational Analytics &amp; Accounting Disclaimer</h2>
+          <p>
+            Jira Worklog Pulse is an operational SLA tracking and billing preparation tool. While monetary calculations
+            use exact integer-cents <code>BigInt</code> arithmetic with commercial half-up rounding, VeriStack Studio
+            does not provide legal, tax, audit, or statutory accounting advice. Your organization remains solely
+            responsible for validating contractual SLA remedies, tax rates, and final client invoices.
+          </p>
+
+          <h2>5. Support, Commercial Engagements &amp; Custom Rollouts</h2>
+          <p>
+            Standard support channels and response targets are published on our <a href="./support.html">Support &amp;
+            SLA</a> page. Custom enterprise Forge customization, SLA migration, or fixed-scope consulting engagements
+            are contracted separately through
+            <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">VeriStack Studio</a>.
+          </p>
+
+          <h2>6. Warranty Disclaimer &amp; Limitation of Liability</h2>
+          <p>
+            THE SOFTWARE AND DOCUMENTATION ARE PROVIDED <strong>"AS IS"</strong>, WITHOUT WARRANTY OF ANY KIND, EXPRESS
+            OR IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR
+            PURPOSE, AND NONINFRINGEMENT. TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, THE TOTAL AGGREGATE
+            LIABILITY OF NGUYEN THANH NHAN / VERISTACK STUDIO ARISING OUT OF OR RELATING TO JIRA WORKLOG PULSE SHALL
+            NOT EXCEED THE FEES ACTUALLY PAID BY YOU FOR THE APP DURING THE TWELVE (12) MONTHS IMMEDIATELY PRECEDING
+            THE CLAIM (OR USD $0 FOR FREE OR SELF-HOSTED MIT USAGE).
+          </p>
+
+          <h2>7. AI-Assisted Development Transparency</h2>
+          <p>
+            Jira Worklog Pulse is architected and maintained under direct human oversight by Nguyen Thanh Nhan
+            (<code>NGrey9</code>) using AI-assisted software engineering tools, and is continuously verified by
+            automated unit, integration, RBAC, CSV injection, and official Atlassian <code>@forge/manifest</code>
+            validation suites.
+          </p>
+
+          <h2>8. Changes to These Terms &amp; Contact</h2>
+          <p>
+            Updates to these Terms will be published on this page with an updated effective date and tracked in the
+            public repository commit history. Questions may be directed to:
+          </p>
+          <p>
+            <strong>Nguyen Thanh Nhan (NGrey9) — VeriStack Studio</strong><br>
+            Email: <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a><br>
+            Repository: <a href="https://github.com/NGrey9/jira-worklog-pulse" target="_blank" rel="noopener noreferrer">https://github.com/NGrey9/jira-worklog-pulse</a><br>
+            Studio Contact: <a href="https://ngrey9.github.io/veristack-studio/#contact" target="_blank" rel="noopener noreferrer">https://ngrey9.github.io/veristack-studio/#contact</a>
+          </p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>&copy; 2026 <strong>Nguyen Thanh Nhan (NGrey9)</strong> · VeriStack Studio</div>
+      <div class="footer-links">
+        <a href="./index.html">Home</a>
+        <a href="./privacy.html">Privacy</a>
+        <a href="./terms.html">Terms &amp; EULA</a>
+        <a href="./security.html">Security</a>
+        <a href="./support.html">Support</a>
+        <a href="mailto:nguyennhanqng123@gmail.com">nguyennhanqng123@gmail.com</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./site.js" defer></script>
+</body>
+</html>
